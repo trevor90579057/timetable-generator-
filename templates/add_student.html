@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - Timetable Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; }
+        
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; }
+        .header h1 { margin-bottom: 5px; }
+        .header p { opacity: 0.9; }
+        
+        .content { padding: 30px; }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+        input:focus, select:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .button-group { display: flex; gap: 10px; margin-top: 30px; }
+        button { padding: 12px 24px; border: none; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .submit-btn { background: #667eea; color: white; flex: 1; }
+        .submit-btn:hover { background: #5568d3; }
+        .cancel-btn { background: #f0f0f0; color: #333; flex: 1; }
+        .cancel-btn:hover { background: #e0e0e0; }
+        
+        .alert { padding: 15px; border-radius: 4px; margin-bottom: 20px; }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        
+        .back-link { color: #667eea; text-decoration: none; font-size: 14px; }
+        .back-link:hover { text-decoration: underline; }
+        
+        .success-box { background: #f0f7ff; padding: 20px; border-radius: 4px; border-left: 4px solid #4CAF50; margin-bottom: 20px; }
+        .success-box h3 { color: #4CAF50; margin-bottom: 10px; }
+        .success-box p { color: #666; font-size: 14px; margin-bottom: 5px; }
+        .success-box code { background: #e8f5e9; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+        .success-box .button-group { margin-top: 15px; flex-wrap: wrap; }
+        .view-btn { background: #4CAF50; color: white; text-decoration: none; display: inline-block; padding: 8px 16px; border-radius: 4px; }
+        .view-btn:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Add New Student</h1>
+            <p>Create a new student account with unique login credentials</p>
+        </div>
+        
+        <div class="content">
+            <a href="/admin/students" class="back-link">← Back to Student List</a>
+            
+            {% if success %}
+                <div class="success-box">
+                    <h3>Student Added Successfully!</h3>
+                    <p>Student <strong>{{ student_username }}</strong> has been created.</p>
+                    <p>They can now login with:</p>
+                    <p>
+                        <strong>Username:</strong> <code>{{ student_username }}</code><br>
+                        <strong>Password:</strong> (as provided during creation)
+                    </p>
+                    <div class="button-group">
+                        <a href="/admin/students/add" class="view-btn">Add Another Student</a>
+                        <a href="/admin/students" class="view-btn" style="background: #667eea;">View All Students</a>
+                    </div>
+                </div>
+            {% elif message and not success %}
+                <div class="alert alert-error">
+                    <strong>Error:</strong> {{ message }}
+                </div>
+            {% endif %}
+            
+            {% if not success %}
+            <form method="POST" style="margin-top: 20px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username">Username (Login ID) *</label>
+                        <input type="text" id="username" name="username" required placeholder="e.g., student_john001">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required minlength="5" placeholder="Min 5 characters">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="e.g., John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="e.g., john@patta.edu">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="program">Program *</label>
+                        <select id="program" name="program" required>
+                            <option value="CS">Computer Science (CS)</option>
+                            <option value="EC">Electronics & Communication (EC)</option>
+                            <option value="ME">Mechanical Engineering (ME)</option>
+                            <option value="CE">Civil Engineering (CE)</option>
+                            <option value="IT">Information Technology (IT)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="semester">Semester *</label>
+                        <select id="semester" name="semester" required>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="submit-btn">Add Student</button>
+                    <a href="/admin/students" class="cancel-btn" style="padding: 12px 24px; display: flex; align-items: center; justify-content: center;">Cancel</a>
+                </div>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

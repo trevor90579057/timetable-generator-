@@ -1,0 +1,13 @@
+{
+  "BOO1": {
+    "code": "BOO1",
+    "name": "Car real estate",
+    "department": "Mechanical Engineering",
+    "semester": 1,
+    "credits": 1,
+    "instructor": "DR001",
+    "sessions_per_week": 4,
+    "classroom_type": "Lecture Hall",
+    "prerequisites": []
+  }
+}

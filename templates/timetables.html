@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timetable Management - Patta Technical College</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+    .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; }
+    .header h1 { margin-bottom: 5px; font-size: 32px; }
+    .content { padding: 30px; }
+    
+    .top-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 10px; }
+    .back-link { color: #667eea; text-decoration: none; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+    .btn { padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+    .btn-primary { background: #10b981; color: white; }
+    .btn-primary:hover { background: #059669; }
+    
+    .tabs { display: flex; gap: 5px; margin-bottom: 30px; }
+    .tab { padding: 12px 24px; background: #f3f4f6; border-radius: 8px 8px 0 0; cursor: pointer; font-weight: 600; border: 1px solid #e5e7eb; }
+    .tab.active { background: white; border-bottom: none; box-shadow: 0 -2px 0 #3b82f6 inset; }
+    
+    .status-badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+    .status-draft { background: #fef3c7; color: #92400e; }
+    .status-active { background: #d1fae5; color: #065f46; }
+    .status-archived { background: #f3f4f6; color: #6b7280; }
+    
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th { background: #f8fafc; padding: 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #e5e7eb; }
+    td { padding: 15px; border-bottom: 1px solid #e5e7eb; }
+    tr:hover { background: #f9fafb; }
+    
+    .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-small { padding: 6px 12px; font-size: 12px; }
+    .btn-edit { background: #3b82f6; color: white; }
+    .btn-publish { background: #10b981; color: white; }
+    .btn-archive { background: #6b7280; color: white; }
+    
+    .empty-state { text-align: center; padding: 60px 20px; color: #9ca3af; }
+    .empty-state h3 { margin-bottom: 10px; }
+    
+    @media (max-width: 768px) {
+      .action-buttons { flex-direction: column; }
+      .tabs { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Timetable Management</h1>
+    </div>
+    
+    <div class="content">
+      <div class="top-actions">
+        <a href="/admin" class="back-link">← Back to Admin</a>
+        <a href="/admin/generate" class="btn btn-primary">+ Generate New</a>
+      </div>
+      
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('all')">All Timetables</div>
+        <div class="tab" onclick="switchTab('active')">Active ({{ timetables.active|length }})</div>
+        <div class="tab" onclick="switchTab('drafts')">Drafts ({{ timetables.drafts|length }})</div>
+        <div class="tab" onclick="switchTab('archived')">Archived ({{ timetables.archived|length }})</div>
+      </div>
+      
+      {% if timetables.all %}
+        <table id="timetables-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Semester</th>
+              <th>Version</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in timetables.all %}
+              <tr>
+                <td><strong>{{ t.display_id or t.id }}</strong></td>
+                <td>Sem {{ t.semester }}</td>
+                <td>{{ t.version }}</td>
+                <td><span class="status-badge status-{{ t.status }}">{{ t.status.title() }}</span></td>
+                <td>{{ t.created[:10] }}</td>
+                <td>
+                  <div class="action-buttons">
+                    <a href="/admin/timetable/{{ t.id }}/view" class="btn-small btn-edit">View</a>
+                    <a href="/admin/timetable/{{ t.id }}/edit" class="btn-small btn-edit">Edit Schedule</a>
+                    {% if t.status == 'draft' %}
+                      <a href="/admin/timetable/publish/{{ t.id }}" class="btn-small btn-publish">Publish</a>
+                    {% endif %}
+                    {% if t.status != 'archived' %}
+                      <a href="/admin/timetable/archive/{{ t.id }}" class="btn-small btn-archive" onclick="return confirm('Archive?')">Archive</a>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty-state">
+          <h3>No timetables yet</h3>
+          <p>Generate your first timetable from the admin dashboard.</p>
+          <a href="/admin/generate" class="btn btn-primary">Generate Timetable</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      // Simple client-side filter (server-side ideal)
+      const rows = document.querySelectorAll('#timetables-table tbody tr');
+      rows.forEach(row => {
+        const status = row.querySelector('.status-badge').textContent.toLowerCase();
+        row.style.display = (tab === 'all' || status === tab) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

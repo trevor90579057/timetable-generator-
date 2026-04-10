@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set Availability - Faculty Portal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); min-height: 100vh; padding: 20px; }
+    .header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .nav { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+    .nav a, .btn { padding: 8px 16px; background: #3b82f6; color: white; border-radius: 5px; text-decoration: none; font-weight: 600; margin-right: 10px; }
+    .btn { border: none; cursor: pointer; }
+    .btn-success { background: #10b981; }
+    .btn-success:hover { background: #059669; }
+    .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    .card-title { font-size: 24px; font-weight: bold; color: #1e3a8a; margin-bottom: 20px; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+    .form-group { margin-bottom: 25px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; color: #374151; }
+    input, textarea, select { width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; }
+    textarea { height: 100px; resize: vertical; }
+    .availability-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 15px; }
+    .slot { aspect-ratio: 1; border: 2px solid #d1d5db; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+    .slot.preferred { background: #dcfce7; border-color: #10b981; }
+    .slot.unavailable { background: #fee2e2; border-color: #ef4444; }
+    .slot:hover { transform: scale(1.05); }
+    .message { padding: 12px; margin: 20px 0; border-radius: 8px; font-weight: 600; }
+    .success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+    .error { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>🎓 PATTA TECHNICAL COLLEGE - AVAILABILITY SETTINGS</div>
+    <div>{{ name }} ({{ faculty.code }}) | <a href="{{ url_for('logout') }}" style="color: white;">Logout</a></div>
+  </div>
+  <div class="container">
+    <div class="nav">
+      <a href="/faculty">Dashboard</a>
+      <a href="/faculty/schedule">Schedule</a>
+      <a href="/faculty/courses">Courses</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+    </div>
+    {% if message %}
+      <div class="message {{ 'success' if success else 'error' }}">{{ message }}</div>
+    {% endif %}
+    <div class="card">
+      <div class="card-title">⏰ Set My Availability</div>
+      <form method="POST" action="/faculty/availability">
+        <input type="hidden" name="code" value="{{ faculty.code }}">
+        <div class="form-group">
+          <label>Max Teaching Hours/Week:</label>
+          <input type="number" name="max_hours" value="{{ faculty.max_hours_per_week }}" min="8" max="24" required>
+        </div>
+        <div class="form-group">
+          <label>Expertise Areas (comma separated):</label>
+          <input type="text" name="expertise" value="{{ faculty.expertise|join(', ') }}" placeholder="CS, Algorithms, AI">
+        </div>
+        <div class="form-group">
+          <label>Department:</label>
+          <input type="text" name="department" value="{{ faculty.department }}" required>
+        </div>
+        <div class="form-group">
+          <label>Preferred Slots (JSON array):</label>
+          <textarea name="preferred_slots">{{ faculty.preferred_slots|tojson }}</textarea>
+          <small>Format: [["Mon",1],["Mon",2]] - day (Mon-Fri), slot (1-6)</small>
+        </div>
+        <div class="form-group">
+          <label>Unavailable Slots (JSON array):</label>
+          <textarea name="unavailable_slots">{{ faculty.unavailable_slots|tojson }}</textarea>
+          <small>Format: [["Wed",3],["Fri",5]] - meetings, etc.</small>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="submit" class="btn btn-success">💾 Update Availability</button>
+          <a href="/faculty" class="btn">← Back to Dashboard</a>
+        </div>
+      </form>
+      <div style="margin-top: 30px;">
+        <h4>Visual Slot Grid (Click to toggle):</h4>
+        <div class="availability-grid">
+          {% for slot in range(1, 7) %}
+            {% for day in ['Mon','Tue','Wed','Thu','Fri'] %}
+              <div class="slot {{ 'preferred' if [day, slot] in faculty.preferred_slots else ('unavailable' if [day, slot] in faculty.unavailable_slots else '') }}" data-day="{{ day }}" data-slot="{{ slot }}"></div>
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.slot').forEach(slot => {
+      slot.onclick = function() {
+        let day = this.dataset.day, slotNum = this.dataset.slot;
+        if (this.classList.contains('preferred')) {
+          this.classList.remove('preferred');
+        } else if (this.classList.contains('unavailable')) {
+          this.classList.remove('unavailable');
+        } else {
+          this.classList.add('preferred');
+        }
+      };
+    });
+  </script>
+</body>
+</html>

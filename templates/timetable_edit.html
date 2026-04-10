@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Timetable - {{ timetable.id if timetable else 'New' }}</title>
+  <style>
+    /* Reuse admin style */
+    body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #f3f4f6; }
+    .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 30px; text-align: center; }
+    .content { padding: 30px; }
+    .back-btn { background: #6b7280; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; }
+    .save-btn { background: #10b981; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-left: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #d1d5db; padding: 10px; text-align: center; }
+    th { background: #f8fafc; font-weight: 600; }
+    .editable { background: #fef3c7; cursor: pointer; }
+    select { width: 100%; border: 1px solid #d1d5db; border-radius: 4px; padding: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Edit Timetable - {{ timetable.id if timetable else 'New Draft' }}</h1>
+    </div>
+    <div class="content">
+      <a href="/admin/timetables" class="back-btn">← Back to Timetables</a>
+      <form method="post" action="/admin/timetables/{{ timetable.id if timetable else '' }}/save">
+        <input type="hidden" name="action" value="save">
+        <table>
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Mon</th>
+              <th>Tue</th>
+              <th>Wed</th>
+              <th>Thu</th>
+              <th>Fri</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for slot in range(1, 7) %}
+              <tr>
+                <td>Period {{ slot }}</td>
+                {% for day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] %}
+                  <td>
+                    <select name="slot_{{ day }}_{{ slot }}">
+                      <option value="">Free</option>
+                      {% for course_code in courses.keys() %}
+                        <option value="{{ course_code }}" {% if timetable and timetable.data[day][slot-1] and timetable.data[day][slot-1].course_code == course_code %}selected{% endif %}>{{ course_code }}</option>
+                      {% endfor %}
+                    </select>
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <button type="submit" class="save-btn">💾 Save Changes</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

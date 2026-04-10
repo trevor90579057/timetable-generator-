@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Classrooms - Patta Technical College</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+    .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; }
+    
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; }
+    .header h1 { margin-bottom: 5px; font-size: 32px; }
+    
+    .content { padding: 30px; }
+    
+    .top-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 10px; }
+    .add-btn { background: #10b981; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; text-decoration: none; }
+    .add-btn:hover { background: #059669; }
+    .back-link { color: #667eea; text-decoration: none; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+    
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .stat-box { background: #f8fafc; padding: 20px; border-radius: 8px; text-align: center; border-left: 4px solid #10b981; }
+    .stat-number { font-size: 32px; font-weight: bold; color: #10b981; }
+    .stat-label { font-size: 14px; color: #64748b; margin-top: 5px; }
+    
+    .form-section { background: #f8fafc; border-radius: 12px; padding: 25px; margin-bottom: 30px; }
+    
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; color: #374151; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; transition: border-color 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    textarea { resize: vertical; min-height: 80px; }
+    
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .btn { padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; }
+    .btn-primary:hover { opacity: 0.9; }
+    
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th { background: #f8fafc; padding: 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #e5e7eb; }
+    td { padding: 15px; border-bottom: 1px solid #e5e7eb; }
+    tr:hover { background: #f9fafb; }
+    
+    .action-buttons { display: flex; gap: 8px; }
+    .btn-small { padding: 6px 12px; font-size: 12px; }
+    .btn-edit { background: #3b82f6; color: white; }
+    .btn-delete { background: #ef4444; color: white; }
+    .btn-edit:hover, .btn-delete:hover { opacity: 0.9; }
+    
+    .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+    .badge-lecture { background: #dbeafe; color: #1e40af; }
+    .badge-lab { background: #f0f9ff; color: #0ea5e9; }
+    
+    .message { padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; }
+    .success { background: #d1fae5; color: #065f46; }
+    .error { background: #fee2e2; color: #dc2626; }
+    
+    @media (max-width: 768px) {
+      .form-row { grid-template-columns: 1fr; }
+      .action-buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Manage Classrooms</h1>
+    </div>
+    
+    <div class="content">
+      <div class="top-actions">
+        <a href="/admin" class="back-link">← Back to Admin</a>
+        <a href="#add-classroom" class="add-btn" onclick="toggleForm()">+ Add Classroom</a>
+      </div>
+      
+      {% if message %}
+        <div class="message {{ 'success' if success else 'error' }}">{{ message }}</div>
+      {% endif %}
+      
+      <!-- Add Classroom Form -->
+      <div id="add-form" class="form-section" style="display: none;">
+        <h3>Add New Classroom</h3>
+        <form method="post" action="/admin/classrooms">
+          <input type="hidden" name="action" value="add">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="code">Room ID *</label>
+              <input type="text" id="code" name="code" placeholder="e.g., R101" required maxlength="10">
+            </div>
+            <div class="form-group">
+              <label for="name">Room Name *</label>
+              <input type="text" id="name" name="name" placeholder="e.g., Lecture Hall A" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="building">Building *</label>
+              <input type="text" id="building" name="building" placeholder="e.g., Block A" required>
+            </div>
+            <div class="form-group">
+              <label for="capacity">Capacity *</label>
+              <input type="number" id="capacity" name="capacity" min="20" max="100" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="room_type">Room Type *</label>
+              <select id="room_type" name="room_type" required>
+                <option value="Lecture Hall">Lecture Hall</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Computer Lab">Computer Lab</option>
+                <option value="Science Lab">Science Lab</option>
+                <option value="Workshop">Workshop</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="equipment">Equipment (comma-separated)</label>
+              <input type="text" id="equipment" name="equipment" placeholder="e.g., Projector, Smartboard">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="available_slots">Available Slots (JSON)</label>
+            <textarea id="available_slots" name="available_slots" placeholder='["Mon1-3", "Tue1-6", "Wed1-6"]'></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Add Classroom</button>
+        </form>
+      </div>
+      
+      <h2 style="margin-bottom: 20px; color: #1e3a8a;">Classroom List ({{ classrooms|length }} rooms)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Building</th>
+            <th>Capacity</th>
+            <th>Type</th>
+            <th>Equipment</th>
+            <th>Available Slots</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for code, room in classrooms.items() %}
+            <tr>
+              <td><strong>{{ code }}</strong></td>
+              <td>{{ room.name }}</td>
+              <td>{{ room.building }}</td>
+              <td><strong>{{ room.capacity }}</strong></td>
+<td><span class="badge badge-{{ room.room_type | lower | replace(' ', '-') }}">{{ room.room_type }}</span></td>
+              <td>{{ room.equipment|join(', ') or 'None' }}</td>
+              <td>{{ room.available_slots|join(', ') or 'All' }}</td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn-small btn-edit" onclick="editRoom('{{ code }}')">Edit</button>
+                  <form method="post" action="/admin/classrooms" style="display: inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="code" value="{{ code }}">
+                    <button type="submit" class="btn-small btn-delete" onclick="return confirm('Delete {{ room.name }}?')">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      
+      {% if not classrooms %}
+        <div style="text-align: center; padding: 40px; color: #9ca3af;">
+          <h3>No classrooms yet</h3>
+          <p>Add your first classroom using the button above.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    function toggleForm() {
+      const form = document.getElementById('add-form');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+    
+    function editRoom(code) {
+      alert('Edit modal coming soon for room ' + code);
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,13 @@
+{
+  "R102": {
+    "code": "R102",
+    "name": "LHOO2",
+    "building": "BLOCK B",
+    "capacity": 21,
+    "room_type": "Classroom",
+    "equipment": [
+      "projector"
+    ],
+    "available_slots": []
+  }
+}

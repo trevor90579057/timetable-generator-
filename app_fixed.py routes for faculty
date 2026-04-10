@@ -1,0 +1,84 @@
+@app.route('/faculty/schedule')
+def faculty_schedule():
+    if 'username' not in session or session.get('role') != 'faculty':
+        return redirect(url_for('login_redirect'))
+    
+    username = session['username']
+    faculty = get_faculty().get(username, {})
+    active_tt = get_active_timetable()
+    
+    schedule = {}
+    semester = 1
+    total_slots = 0
+    free_slots = 0
+    
+    if active_tt:
+        semester = active_tt['semester']
+        tt_data = active_tt['data']
+        for day in DAYS:
+            schedule[day] = []
+            for slot in range(SLOTS_PER_DAY):
+                assignment = tt_data.get(day, [None]*SLOTS_PER_DAY)[slot]
+                if assignment and assignment.get('teacher') == username:
+                    schedule[day].append(assignment)
+                    total_slots += 1
+                else:
+                    schedule[day].append(None)
+                    free_slots += 1
+    
+    return render_template('faculty_schedule.html', 
+                         name=session['name'], 
+                         faculty=faculty,
+                         schedule=schedule,
+                         semester=semester,
+                         total_slots=total_slots,
+                         free_slots=free_slots)
+
+
+@app.route('/faculty/availability', methods=['GET', 'POST'])
+def faculty_availability():
+    if 'username' not in session or session.get('role') != 'faculty':
+        return redirect(url_for('login_redirect'))
+    
+    username = session['username']
+    faculty = get_faculty().get(username, {})
+    
+    if request.method == 'POST':
+        updates = {
+            'max_hours_per_week': int(request.form.get('max_hours', 16)),
+            'expertise': [e.strip() for e in request.form.get('expertise', '').split(',') if e.strip()],
+            'department': request.form.get('department', ''),
+            'preferred_slots': json.loads(request.form.get('preferred_slots', '[]')),
+            'unavailable_slots': json.loads(request.form.get('unavailable_slots', '[]'))
+        }
+        success, msg = update_faculty(username, **updates)
+        return render_template('faculty_availability.html', 
+                             name=session['name'], 
+                             faculty={**faculty, **updates},
+                             message=msg, success=success)
+    
+    return render_template('faculty_availability.html', 
+                         name=session['name'], 
+                         faculty=faculty)
+
+
+@app.route('/faculty/courses')
+def faculty_courses():
+    if 'username' not in session or session.get('role') != 'faculty':
+        return redirect(url_for('login_redirect'))
+    
+    username = session['username']
+    faculty = get_faculty().get(username, {})
+    assigned_courses = get_faculty_courses(username)
+    
+    # Mock enrollment data (enhance with real student-course mapping)
+    total_students = sum(course.get('enrolled', 0) for course in assigned_courses)
+    avg_enrollment = total_students / len(assigned_courses) if assigned_courses else 0
+    
+    return render_template('faculty_courses.html', 
+                         name=session['name'], 
+                         faculty=faculty,
+                         courses=assigned_courses,
+                         total_students=total_students,
+                         avg_enrollment=avg_enrollment)
+

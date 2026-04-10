@@ -1,0 +1,26 @@
+{
+  "student_cs001": [
+    {
+      "course_code": "CS101",
+      "semester": 1
+    },
+    {
+      "course_code": "CS102",
+      "semester": 1
+    },
+    {
+      "course_code": "MATH101",
+      "semester": 1
+    }
+  ],
+  "student_cs002": [
+    {
+      "course_code": "CS101",
+      "semester": 1
+    },
+    {
+      "course_code": "PHYS101",
+      "semester": 1
+    }
+  ]
+}

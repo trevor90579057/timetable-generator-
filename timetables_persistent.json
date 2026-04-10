@@ -1,0 +1,1333 @@
+[
+  {
+    "id": "TT_001_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:51:54.639292",
+    "updated": "2026-03-26T15:51:54.639303"
+  },
+  {
+    "id": "TT_002_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:54:43.185114",
+    "updated": "2026-03-26T15:54:43.185125"
+  },
+  {
+    "id": "TT_003_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:54:43.992925",
+    "updated": "2026-03-26T15:54:43.992934"
+  },
+  {
+    "id": "TT_004_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:54:44.168043",
+    "updated": "2026-03-26T15:54:44.168056"
+  },
+  {
+    "id": "TT_005_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:54:44.341243",
+    "updated": "2026-03-26T15:54:44.341252"
+  },
+  {
+    "id": "TT_006_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:58:37.902806",
+    "updated": "2026-03-26T15:58:37.902817"
+  },
+  {
+    "id": "TT_007_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:58:38.582871",
+    "updated": "2026-03-26T15:58:38.582880"
+  },
+  {
+    "id": "TT_008_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:58:38.743162",
+    "updated": "2026-03-26T15:58:38.743171"
+  },
+  {
+    "id": "TT_009_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:58:38.943649",
+    "updated": "2026-03-26T15:58:38.943661"
+  },
+  {
+    "id": "TT_010_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:58:40.813896",
+    "updated": "2026-03-26T15:58:40.813908"
+  },
+  {
+    "id": "TT_011_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:58:42.934962",
+    "updated": "2026-03-26T15:58:42.934974"
+  },
+  {
+    "id": "TT_012_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:58:48.006837",
+    "updated": "2026-03-26T15:58:48.006847"
+  },
+  {
+    "id": "TT_013_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:58:55.929237",
+    "updated": "2026-03-26T15:58:55.929249"
+  },
+  {
+    "id": "TT_014_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T15:59:08.329159",
+    "updated": "2026-03-26T15:59:08.329169"
+  },
+  {
+    "id": "TT_015_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T16:00:21.614232",
+    "updated": "2026-03-26T16:00:21.614242"
+  },
+  {
+    "id": "TT_016_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T16:00:33.023878",
+    "updated": "2026-03-26T16:00:33.023890"
+  },
+  {
+    "id": "TT_017_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T16:00:45.870818",
+    "updated": "2026-03-26T16:00:45.870834"
+  },
+  {
+    "id": "TT_018_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T16:02:31.889560",
+    "updated": "2026-03-26T16:02:31.889569"
+  },
+  {
+    "id": "TT_019_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T16:02:33.955514",
+    "updated": "2026-03-26T16:02:33.955523"
+  },
+  {
+    "id": "TT_020_20260326",
+    "data": {
+      "Mon": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T16:02:48.867732",
+    "updated": "2026-03-26T16:02:48.867739"
+  },
+  {
+    "id": "TT_021_20260326",
+    "data": {
+      "Mon": [
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T17:24:22.166483",
+    "updated": "2026-03-26T17:24:22.166488"
+  },
+  {
+    "id": "TT_022_20260326",
+    "data": {
+      "Mon": [
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T17:24:39.723590",
+    "updated": "2026-03-26T17:24:39.723604"
+  },
+  {
+    "id": "TT_023_20260326",
+    "data": {
+      "Mon": [
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T17:27:25.568635",
+    "updated": "2026-03-26T17:27:25.568643"
+  },
+  {
+    "id": "TT_024_20260326",
+    "data": {
+      "Mon": [
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T17:27:51.419741",
+    "updated": "2026-03-26T17:27:51.419756"
+  },
+  {
+    "id": "TT-S1-V1_0-26Mar26",
+    "display_id": "Tt-S1-V1 0-26Mar26",
+    "data": {
+      "Mon": [
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        {
+          "course": "BOO1",
+          "teacher": "DR001",
+          "room": "R-GEN"
+        },
+        null,
+        null
+      ],
+      "Tue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Wed": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Thu": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Fri": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "semester": 1,
+    "status": "draft",
+    "version": "1.0",
+    "created": "2026-03-26T17:33:32.617569",
+    "updated": "2026-03-26T17:33:32.617579"
+  }
+]

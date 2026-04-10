@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - Timetable Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; }
+        
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; }
+        .header h1 { margin-bottom: 5px; }
+        .header p { opacity: 0.9; }
+        
+        .content { padding: 30px; }
+        
+        .top-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 10px; }
+        .add-btn { background: #667eea; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+        .add-btn:hover { background: #5568d3; }
+        
+        .back-link { color: #667eea; text-decoration: none; font-size: 14px; }
+        .back-link:hover { text-decoration: underline; }
+        
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-box { background: #f5f7fa; padding: 15px; border-radius: 5px; text-align: center; border-left: 4px solid #667eea; }
+        .stat-box .number { font-size: 24px; font-weight: bold; color: #667eea; }
+        .stat-box .label { font-size: 12px; color: #666; margin-top: 5px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #f5f7fa; padding: 15px; text-align: left; font-weight: 600; border-bottom: 2px solid #e0e6ed; }
+        td { padding: 12px 15px; border-bottom: 1px solid #e0e6ed; }
+        tr:hover { background: #f9f9f9; }
+        
+        .action-buttons { display: flex; gap: 8px; }
+        .edit-btn, .delete-btn { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .edit-btn { background: #4CAF50; color: white; text-decoration: none; display: inline-block; }
+        .edit-btn:hover { background: #45a049; }
+        .delete-btn { background: #f44336; color: white; }
+        .delete-btn:hover { background: #da190b; }
+        
+        .empty-state { text-align: center; padding: 40px; color: #999; }
+        .empty-state p { margin-bottom: 20px; }
+        
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+        .badge-cs { background: #e3f2fd; color: #1976d2; }
+        .badge-ec { background: #f3e5f5; color: #7b1fa2; }
+        .badge-me { background: #ffe0b2; color: #e65100; }
+        .badge-ce { background: #e0f2f1; color: #00695c; }
+        .badge-it { background: #fce4ec; color: #c2185b; }
+        
+        .user-info { display: flex; align-items: center; gap: 10px; }
+        .user-avatar { width: 32px; height: 32px; border-radius: 50%; background: #667eea; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Student Management</h1>
+            <p>Add, edit, or remove students from the system</p>
+        </div>
+        
+        <div class="content">
+            <div class="top-actions">
+                <a href="/admin" class="back-link">← Back to Admin Dashboard</a>
+                <a href="/admin/students/add" class="add-btn">+ Add New Student</a>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">{{ students | length }}</div>
+                    <div class="label">Total Students</div>
+                </div>
+            </div>
+            
+            {% if students %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Program</th>
+                            <th>Semester</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for username, student in students.items() %}
+                        <tr>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar">{{ student.name[0].upper() }}</div>
+                                    <span>{{ student.name }}</span>
+                                </div>
+                            </td>
+                            <td><code>{{ username }}</code></td>
+                            <td>{{ student.email or 'N/A' }}</td>
+                            <td><span class="badge badge-{{ student.program.lower() }}">{{ student.program }}</span></td>
+                            <td>{{ student.semester }}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="/admin/students/edit/{{ username }}" class="edit-btn">Edit</a>
+                                    <form method="POST" action="/admin/students/delete/{{ username }}" style="display: inline;">
+                                        <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to delete {{ student.name }}?')">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-state">
+                    <p>No students registered yet.</p>
+                    <a href="/admin/students/add" class="add-btn">Add Your First Student</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

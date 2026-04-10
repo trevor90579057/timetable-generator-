@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Schedule - Faculty Portal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @media print { body { -webkit-print-color-adjust: exact; } .no-print { display: none; } }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); min-height: 100vh; padding: 20px; }
+    .header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .nav { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+    .nav a, .btn { padding: 8px 16px; background: #3b82f6; color: white; border-radius: 5px; text-decoration: none; font-weight: 600; }
+    .btn { border: none; cursor: pointer; display: inline-block; }
+    .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    .card-title { font-size: 24px; font-weight: bold; color: #1e3a8a; margin-bottom: 20px; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 15px; text-align: center; font-weight: 600; }
+    td { padding: 15px; text-align: center; border: 1px solid #e5e7eb; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .course-slot { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); font-weight: 600; color: #1e3a8a; border-radius: 6px; padding: 10px; margin: 2px; display: inline-block; min-width: 120px; }
+    .print-btn { background: #10b981; float: right; margin-bottom: 20px; }
+    @media print { .print-btn { display: none; } table { font-size: 12px; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>🎓 PATTA TECHNICAL COLLEGE - FACULTY SCHEDULE</div>
+    <div>{{ name }} ({{ faculty.code }}) | <a href="{{ url_for('logout') }}" style="color: white;">Logout</a></div>
+  </div>
+  <div class="container">
+    <div class="nav">
+      <a href="/faculty">Dashboard</a>
+      <a href="/faculty/availability">Availability</a>
+      <a href="/faculty/courses">Courses</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      <button class="btn print-btn" onclick="window.print()">🖨️ Print Schedule</button>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 My Weekly Schedule ({{ semester }}th Semester)</div>
+      {% if schedule %}
+        <table>
+          <thead><tr><th>Period</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead>
+          <tbody>
+            {% for slot in range(1, 7) %}
+              <tr>
+                <td><strong>P{{ slot }}</strong></td>
+                {% for day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] %}
+                  <td>
+                    {% if schedule[day][slot-1] %}
+                      <div class="course-slot">
+                        <strong>{{ schedule[day][slot-1].course }}</strong><br>
+                        <small>{{ schedule[day][slot-1].room }}</small>
+                      </div>
+                    {% else %}
+                      <span style="color: #9ca3af;">Free</span>
+                    {% endif %}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div style="margin-top: 20px; padding: 15px; background: #f0fdf4; border-radius: 8px; border-left: 4px solid #10b981;">
+          <strong>Summary:</strong> {{ total_slots }} teaching slots | {{ free_slots }} free periods | Print-friendly format
+        </div>
+      {% else %}
+        <p>No active schedule found. Contact admin.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
+

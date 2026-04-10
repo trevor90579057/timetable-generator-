@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Who We Are - Patta Technical College</title>
+    <style>
+      /* Same navbar and base styles as home.html */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+      .navbar {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: white;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: opacity 0.3s;
+      }
+      .nav-links a:hover { opacity: 0.8; }
+      .login-btn {
+        background: rgba(255,255,255,0.2);
+        padding: 0.8rem 1.5rem;
+        border-radius: 25px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+      .login-btn:hover { background: rgba(255,255,255,0.3); }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .hero {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+        color: white;
+        padding: 150px 0 100px;
+        text-align: center;
+        margin-top: 70px;
+      }
+      .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+      .section {
+        padding: 80px 0;
+      }
+      .mission-vision {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .mission-vision h2 {
+        color: #1e3a8a;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+      }
+      .mission-vision .item {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+      }
+      .mission-vision .item h3 {
+        color: #1e3a8a;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+      @media (max-width: 768px) {
+        .nav-links { display: none; }
+        .hero h1 { font-size: 2.2rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Patta Technical College</div>
+        <ul class="nav-links">
+          <li><a href="/home">Home</a></li>
+          <li><a href="/about">Who We Are</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href="/login">Login</a></li>
+        </ul>
+        <a href="/login" class="login-btn">Login</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="container">
+        <h1>Who We Are</h1>
+        <p>Engineering Excellence • Innovation • Service</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="mission-vision">
+          <h2>Mission & Vision</h2>
+          <div class="item">
+            <h3>Mission</h3>
+            <p>Deliver excellence in engineering education through innovative teaching, industry partnerships, and holistic student development.</p>
+          </div>
+          <div class="item">
+            <h3>Vision</h3>
+            <p>Be a global leader in technical education, producing innovative engineers who transform industries and society.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

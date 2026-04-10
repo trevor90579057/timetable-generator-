@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Timetable Generator</title>
+    <style>
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #999; padding: 6px; text-align: center; }
+      .small { font-size: 0.9em; color: #333; }
+    </style>
+  </head>
+  <body>
+    <h1>Timetable Generator</h1>
+    <form method="post" enctype="multipart/form-data">
+      <label><input type="checkbox" name="use_sample" value="1"> Use sample data</label>
+      <br>
+      <label>Or upload CSV: <input type="file" name="csvfile" accept=".csv"></label>
+      <br><br>
+      <button type="submit">Generate Timetable</button>
+    </form>
+
+    {% if timetable %}
+      <h2>Generated Timetable</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Slot</th>
+            {% for d in days %}
+              <th>{{ d }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in slots %}
+            <tr>
+              <td>Period {{ s }}</td>
+              {% for d in days %}
+                <td>
+                  {% set cell = timetable[d][s-1] %}
+                  {% if cell %}
+                    <div><strong>{{ cell.course }}</strong></div>
+                    <div class="small">{{ cell.teacher }}</div>
+                    <div class="small">Room {{ cell.room }}</div>
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% elif events is not none %}
+      <p>No events were provided or CSV was empty.</p>
+    {% endif %}
+
+    <h3>CSV format example (headers):</h3>
+    <pre>course,teacher,sessions</pre>
+  </body>
+</html>

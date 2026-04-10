@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - Patta Technical College Timetable System</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .login-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+      .login-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        color: white;
+        padding: 40px;
+        text-align: center;
+      }
+      .college-name {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .system-name {
+        font-size: 18px;
+        letter-spacing: 2px;
+        opacity: 0.95;
+      }
+      .role-selector {
+        padding: 60px 40px;
+        text-align: center;
+      }
+      .role-title {
+        font-size: 28px;
+        color: #1e3a8a;
+        margin-bottom: 40px;
+        font-weight: bold;
+      }
+      .role-grid {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+      .role-card {
+        flex: 1;
+        min-width: 200px;
+        background: white;
+        border-radius: 12px;
+        padding: 30px 20px;
+        border: 2px solid #d1d5db;
+        transition: all 0.3s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+      }
+      .role-card:hover {
+        border-color: #3b82f6;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      }
+      .role-title-card {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        text-align: center;
+      }
+      .home-link {
+        display: inline-block;
+        color: #3b82f6;
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+        padding: 10px 20px;
+        border: 2px solid #3b82f6;
+        border-radius: 8px;
+        transition: all 0.3s;
+        margin-top: 20px;
+      }
+      .home-link:hover {
+        background: #3b82f6;
+        color: white;
+      }
+      .footer {
+        padding: 30px 40px;
+        background: #f8fafc;
+        text-align: center;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .role-grid { flex-direction: column; align-items: center; }
+        .role-selector { padding: 40px 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <div class="college-name">PATTA TECHNICAL COLLEGE</div>
+        <div class="system-name">Automated Timetable Management System</div>
+      </div>
+      <div class="role-selector">
+        <div class="role-title">Select Your Role</div>
+        <div class="role-grid">
+          <a href="/login/admin" class="role-card">
+            <div class="role-title-card">Administrator</div>
+          </a>
+          <a href="/login/faculty" class="role-card">
+            <div class="role-title-card">Faculty</div>
+          </a>
+          <a href="/login/student" class="role-card">
+            <div class="role-title-card">Student</div>
+          </a>
+        </div>
+        <a href="/home" class="home-link">← Go to Home</a>
+      </div>
+      <div class="footer">
+        © 2026 Patta Technical College | Need help? <a href="/contact" style="color: #3b82f6;">Contact Us</a>
+      </div>
+    </div>
+  </body>
+</html>

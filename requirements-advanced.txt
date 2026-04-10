@@ -1,0 +1,2 @@
+# Optional advanced requirements (OR-Tools solver)
+ortools>=9.2
